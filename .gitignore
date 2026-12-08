@@ -9,6 +9,8 @@
 .RData
 mzkit_old
 
+.tmp_reflect/
+
 Rscript/Library/mzkit_app/test/KEGG_maps
 Rscript/Library/mzkit_app/assembly
 
