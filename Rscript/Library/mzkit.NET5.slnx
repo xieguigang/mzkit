@@ -898,21 +898,18 @@
       <BuildType Solution="Rsharp_app_release|Any CPU" Project="Release" />
       <Platform Solution="*|x64" Project="x64" />
     </Project>
-    <Project Path="../../../GCModeller/src/GCModeller/core/Bio.InteractionModel/InteractionModel.NET5.vbproj">
-      <BuildType Solution="Biodeep|*" Project="Debug" />
+    <Project Path="../../../GCModeller/src/GCModeller/core/Bio.InteractionModel/InteractionModel.vbproj">
+      <BuildType Solution="Biodeep|*" Project="Release" />
       <BuildType Solution="CFD_win32|*" Project="Rsharp_app_release" />
-      <BuildType Solution="Docker|*" Project="Debug" />
-      <BuildType Solution="gcmodeller_desktop|*" Project="Debug" />
-      <BuildType Solution="LipidSearch|*" Project="Debug" />
+      <BuildType Solution="Docker|*" Project="Release" />
+      <BuildType Solution="gcmodeller_desktop|*" Project="CellaLAB-Desktop" />
+      <BuildType Solution="LipidSearch|*" Project="nuget_release" />
       <BuildType Solution="MEMI-Desktop|*" Project="Rsharp_app_release" />
-      <BuildType Solution="MetaCardio|*" Project="mzkit_win32" />
-      <BuildType Solution="mzkit_UnixDocker|*" Project="mzkit_win32" />
-      <BuildType Solution="mzkit|*" Project="mzkit_win32" />
-      <BuildType Solution="NPSearch|*" Project="Debug" />
-      <BuildType Solution="nuget_release|Any CPU" Project="Rsharp_app_release" />
-      <BuildType Solution="nuget_release|ARM32" Project="Rsharp_app_release" />
-      <BuildType Solution="nuget_release|x86" Project="Rsharp_app_release" />
-      <BuildType Solution="PlantMAT|*" Project="Debug" />
+      <BuildType Solution="MetaCardio|*" Project="nuget_release" />
+      <BuildType Solution="mzkit_UnixDocker|*" Project="CellaLAB-Desktop" />
+      <BuildType Solution="mzkit|*" Project="Debug" />
+      <BuildType Solution="NPSearch|*" Project="Rsharp_app_release" />
+      <BuildType Solution="PlantMAT|*" Project="Rsharp_app_release" />
       <Platform Solution="*|x64" Project="x64" />
     </Project>
     <Project Path="../../../GCModeller/src/GCModeller/data/GO_gene-ontology/GeneOntology/go_owl-netcore5.vbproj">
