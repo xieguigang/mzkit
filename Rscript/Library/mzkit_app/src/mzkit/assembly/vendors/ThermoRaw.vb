@@ -94,10 +94,10 @@ Module ThermoRaw
     ''' <returns>the structured metadata of the raw file, this object can be saved as json file via ``jsonlite::toJSON``</returns>
     ''' 
     <ExportAPI("raw_metadata")>
-    Public Function rawMetadata(raw As MSFileReader,
-                                Optional scans As Boolean = True,
-                                Optional scanStart As Integer = -1,
-                                Optional scanEnd As Integer = -1) As ThermoRawMetadata
+    Public Function readRawMetadata(raw As MSFileReader,
+                                    Optional scans As Boolean = True,
+                                    Optional scanStart As Integer = -1,
+                                    Optional scanEnd As Integer = -1) As ThermoRawMetadata
 
         Return RawMetadata.Extract(raw, scans, scanStart, scanEnd)
     End Function

@@ -499,9 +499,15 @@ Namespace DataObjects
     Public Class MethodInformation
 
         ''' <summary>
-        ''' The instrument method texts, one method text for each stored instrument method.
+        ''' The decoded instrument methods, one method object for each instrument method
+        ''' that was stored in the raw file.
         ''' </summary>
-        Public Property instrumentMethods As String()
+        Public Property instrumentMethods As InstrumentMethod()
+
+        ''' <summary>
+        ''' The original method text of each instrument method.
+        ''' </summary>
+        Public Property rawInstrumentMethods As String()
 
         ''' <summary>
         ''' The instrument names that were defined in the instrument method.
@@ -619,6 +625,12 @@ Namespace DataObjects
         ''' The ionization polarity of the scan.
         ''' </summary>
         Public Property polarity As String
+
+        ''' <summary>
+        ''' The scan type that was parsed from the scan filter text, example as
+        ''' ``MS``, ``Zoom-MS``, ``CID-MSn`` or ``HCD-HMSn``.
+        ''' </summary>
+        Public Property scanType As String
 
         ''' <summary>
         ''' The original scan filter text of the scan.
@@ -780,7 +792,7 @@ Public Module RawMetadata
             .modifiedTime = formatTime(header.ModifiedDate)
             .numberOfModifications = header.NumberOfTimesModified
             .numberOfCalibrations = header.NumberOfTimesCalibrated
-            .fileType = CStr(header.FileType)
+            .fileType = header.FileType.ToString
             .version = header.Revision
             .description = header.FileDescription
         End With
@@ -802,7 +814,7 @@ Public Module RawMetadata
             .softwareVersion = inst.SoftwareVersion,
             .hardwareVersion = inst.HardwareVersion,
             .flags = inst.Flags,
-            .units = CStr(inst.Units),
+            .units = inst.Units.ToString,
             .axisLabelX = inst.AxisLabelX,
             .axisLabelY = inst.AxisLabelY,
             .channelLabels = inst.ChannelLabels,
@@ -831,7 +843,7 @@ Public Module RawMetadata
             .maxIntensity = run.MaxIntensity,
             .maxIntegratedIntensity = run.MaxIntegratedIntensity,
             .filterMassPrecision = run.FilterMassPrecision,
-            .toleranceUnit = CStr(run.ToleranceUnit),
+            .toleranceUnit = run.ToleranceUnit.ToString,
             .statusLogCount = run.StatusLogCount,
             .errorLogCount = run.ErrorLogCount,
             .tuneDataCount = run.TuneDataCount,
@@ -877,7 +889,7 @@ Public Module RawMetadata
             With sequence
                 .sampleName = sample.SampleName
                 .sampleId = sample.SampleId
-                .sampleType = CStr(sample.SampleType)
+                .sampleType = sample.SampleType.ToString
                 .rowNumber = sample.RowNumber
                 .vial = sample.Vial
                 .injectionVolume = sample.InjectionVolume
@@ -888,7 +900,7 @@ Public Module RawMetadata
                 .sampleVolume = sample.SampleVolume
                 .sampleWeight = sample.SampleWeight
                 .barcode = sample.Barcode
-                .barcodeStatus = CStr(sample.BarcodeStatus)
+                .barcodeStatus = sample.BarcodeStatus.ToString
                 .instrumentMethodFile = sample.InstrumentMethodFile
                 .processingMethodFile = sample.ProcessingMethodFile
                 .rawFileName = sample.RawFileName
@@ -900,7 +912,7 @@ Public Module RawMetadata
         If Not tray Is Nothing Then
             sequence.autoSampler = New AutoSampler With {
                 .trayName = tray.TrayName,
-                .trayShape = CStr(tray.TrayShape),
+                .trayShape = tray.TrayShape.ToString,
                 .trayIndex = tray.TrayIndex,
                 .vialIndex = tray.VialIndex,
                 .vialsPerTray = tray.VialsPerTray,
@@ -948,10 +960,11 @@ Public Module RawMetadata
 
     Private Function getMethods(data As IRawDataPlus, reader As XcaliburRawFileIO) As MethodInformation
         Dim methods As New MethodInformation
+        Dim texts As String()
 
         ' the instrument methods are already loaded when the raw file was opened
         If Not reader.FileInfo Is Nothing AndAlso reader.FileInfo.InstMethods.Count > 0 Then
-            methods.instrumentMethods = reader.FileInfo.InstMethods.ToArray
+            texts = reader.FileInfo.InstMethods.ToArray
         Else
             Dim buffer As New List(Of String)
             Dim count As Integer = tryGet(Function() data.InstrumentMethodsCount)
@@ -965,9 +978,13 @@ Public Module RawMetadata
                 End If
             Next
 
-            methods.instrumentMethods = buffer.ToArray
+            texts = buffer.ToArray
         End If
 
+        methods.rawInstrumentMethods = texts
+        methods.instrumentMethods = texts _
+            .Select(Function(text) InstrumentMethodParser.Parse(text)) _
+            .ToArray
         methods.instrumentNames = tryGet(Function() data.GetAllInstrumentNamesFromInstrumentMethod())
         methods.friendlyNames = tryGet(Function() data.GetAllInstrumentFriendlyNamesFromInstrumentMethod())
         methods.tuneMethods = getTuneParameters(data)
@@ -985,7 +1002,7 @@ Public Module RawMetadata
         For Each device As KeyValuePair(Of Device, Integer) In reader.FileInfo.Devices
             For number As Integer = 1 To device.Value
                 Dim info As New DeviceInformation With {
-                    .deviceType = CStr(device.Key),
+                    .deviceType = device.Key.ToString,
                     .deviceNumber = number
                 }
                 Dim deviceType As Device = device.Key
@@ -999,7 +1016,7 @@ Public Module RawMetadata
                         .model = detail.Model
                         .serialNumber = detail.SerialNumber
                         .softwareVersion = detail.SoftwareVersion
-                        .units = CStr(detail.Units)
+                        .units = detail.Units.ToString
                         .axisLabelX = detail.AxisLabelX
                         .axisLabelY = detail.AxisLabelY
                     End With
@@ -1010,6 +1027,33 @@ Public Module RawMetadata
         Next
 
         Return devices.ToArray
+    End Function
+
+    ''' <summary>
+    ''' Get the ionization polarity of the scan. If the polarity value from the
+    ''' scan info is unknown, then this function will try to parse the polarity
+    ''' value from the scan filter text, example as: ``FTMS + p ESI Full ms``.
+    ''' </summary>
+    ''' <param name="info"></param>
+    ''' <returns></returns>
+    Private Function getPolarity(info As SingleScanInfo) As String
+        Dim polarity As String = info.IonMode.ToString
+
+        If Not String.Equals(polarity, "Unknown", StringComparison.OrdinalIgnoreCase) Then
+            Return polarity
+        End If
+
+        Dim filter As String = If(info.FilterText, "").Trim
+
+        For Each token As String In filter.Split({" "c, CChar(vbTab)}, StringSplitOptions.RemoveEmptyEntries)
+            If token = "+" Then
+                Return "Positive"
+            ElseIf token = "-" Then
+                Return "Negative"
+            End If
+        Next
+
+        Return polarity
     End Function
 
     Private Function getScans(raw As MSFileReader,
@@ -1045,7 +1089,8 @@ Public Module RawMetadata
                 .retentionTime = info.RetentionTime,
                 .msLevel = info.MSLevel,
                 .eventNumber = info.EventNumber,
-                .polarity = CStr(info.IonMode),
+                .polarity = getPolarity(info),
+                .scanType = XcaliburRawFileIO.GetScanTypeNameFromThermoScanFilterText(info.FilterText),
                 .filterText = info.FilterText,
                 .lowestMass = info.LowMass,
                 .highestMass = info.HighMass,
@@ -1056,7 +1101,7 @@ Public Module RawMetadata
                 .centroidScan = info.IsCentroided,
                 .ftms = info.IsFTMS,
                 .ionInjectionTime = info.IonInjectionTime,
-                .activationType = CStr(info.ActivationType),
+                .activationType = info.ActivationType.ToString,
                 .collisionMode = info.CollisionMode,
                 .parentIonMZ = info.ParentIonMZ,
                 .scanEvents = events
