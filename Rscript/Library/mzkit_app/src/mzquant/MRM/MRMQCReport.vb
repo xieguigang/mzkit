@@ -1,71 +1,69 @@
 ﻿#Region "Microsoft.VisualBasic::a99ba34cc08228ea444df05254de791a, Rscript\Library\mzkit_app\src\mzquant\MRM\MRMQCReport.vb"
 
-    ' Author:
-    ' 
-    '       xieguigang (gg.xie@bionovogene.com, BioNovoGene Co., LTD.)
-    ' 
-    ' Copyright (c) 2018 gg.xie@bionovogene.com, BioNovoGene Co., LTD.
-    ' 
-    ' 
-    ' MIT License
-    ' 
-    ' 
-    ' Permission is hereby granted, free of charge, to any person obtaining a copy
-    ' of this software and associated documentation files (the "Software"), to deal
-    ' in the Software without restriction, including without limitation the rights
-    ' to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    ' copies of the Software, and to permit persons to whom the Software is
-    ' furnished to do so, subject to the following conditions:
-    ' 
-    ' The above copyright notice and this permission notice shall be included in all
-    ' copies or substantial portions of the Software.
-    ' 
-    ' THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    ' IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    ' FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    ' AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    ' LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    ' OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    ' SOFTWARE.
+' Author:
+' 
+'       xieguigang (gg.xie@bionovogene.com, BioNovoGene Co., LTD.)
+' 
+' Copyright (c) 2018 gg.xie@bionovogene.com, BioNovoGene Co., LTD.
+' 
+' 
+' MIT License
+' 
+' 
+' Permission is hereby granted, free of charge, to any person obtaining a copy
+' of this software and associated documentation files (the "Software"), to deal
+' in the Software without restriction, including without limitation the rights
+' to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+' copies of the Software, and to permit persons to whom the Software is
+' furnished to do so, subject to the following conditions:
+' 
+' The above copyright notice and this permission notice shall be included in all
+' copies or substantial portions of the Software.
+' 
+' THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+' IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+' FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+' AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+' LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+' OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+' SOFTWARE.
 
 
 
-    ' /********************************************************************************/
+' /********************************************************************************/
 
-    ' Summaries:
-
-
-    ' Code Statistics:
-
-    '   Total Lines: 212
-    '    Code Lines: 183 (86.32%)
-    ' Comment Lines: 12 (5.66%)
-    '    - Xml Docs: 75.00%
-    ' 
-    '   Blank Lines: 17 (8.02%)
-    '     File Size: 9.21 KB
+' Summaries:
 
 
-    ' Module MRMQCReport
-    ' 
-    '     Function: CreateHtml, doReport, reportTOC
-    ' 
-    ' Class QCData
-    ' 
-    '     Properties: matchQC, model, result
-    ' 
-    ' /********************************************************************************/
+' Code Statistics:
+
+'   Total Lines: 212
+'    Code Lines: 183 (86.32%)
+' Comment Lines: 12 (5.66%)
+'    - Xml Docs: 75.00%
+' 
+'   Blank Lines: 17 (8.02%)
+'     File Size: 9.21 KB
+
+
+' Module MRMQCReport
+' 
+'     Function: CreateHtml, doReport, reportTOC
+' 
+' Class QCData
+' 
+'     Properties: matchQC, model, result
+' 
+' /********************************************************************************/
 
 #End Region
 
-Imports System.Drawing
 Imports System.Runtime.CompilerServices
 Imports BioNovoGene.Analytical.MassSpectrometry.Math.LinearQuantitative
 Imports Microsoft.VisualBasic.ComponentModel.Collection
 Imports Microsoft.VisualBasic.ComponentModel.DataSourceModel
 Imports Microsoft.VisualBasic.Data.Framework.IO
 Imports Microsoft.VisualBasic.Imaging
-Imports Microsoft.VisualBasic.Data.Plots.Legacy.BarPlot.Histogram
 Imports Microsoft.VisualBasic.Language
 Imports Microsoft.VisualBasic.Math
 Imports Microsoft.VisualBasic.Math.Distributions
@@ -198,14 +196,14 @@ Module MRMQCReport
         Dim rows As New List(Of String)
         Dim RSD#
         Dim RSD_steps = 0.1
-        Dim hist As Microsoft.VisualBasic.Imaging.Image = RSD_dist _
-            .Hist([step]:=RSD_steps) _
-            .HistogramPlot(serialsTitle:="QC RSD", xLabel:="RSD", yLabel:="Number of Metabolite") _
-            .AsGDIImage
-        Dim histVariants As Microsoft.VisualBasic.Imaging.Image = QC_variants _
-            .Hist([step]:=RSD_steps) _
-            .HistogramPlot(serialsTitle:="QC variants", xLabel:="Variants", yLabel:="Number of Sample") _
-            .AsGDIImage
+        'Dim hist As Microsoft.VisualBasic.Imaging.Image = RSD_dist _
+        '    .Hist([step]:=RSD_steps) _
+        '    .HistogramPlot(serialsTitle:="QC RSD", xLabel:="RSD", yLabel:="Number of Metabolite") _
+        '    .AsGDIImage
+        'Dim histVariants As Microsoft.VisualBasic.Imaging.Image = QC_variants _
+        '    .Hist([step]:=RSD_steps) _
+        '    .HistogramPlot(serialsTitle:="QC variants", xLabel:="Variants", yLabel:="Number of Sample") _
+        '    .AsGDIImage
 
         For Each compound In TOCData
             RSD = compound!RSD
@@ -217,25 +215,26 @@ Module MRMQCReport
                             </tr>, compound.ID)
         Next
 
-        Return sprintf(<div>
-                           <img src=<%= New DataURI(hist).ToString %> style="width: 50%;"/>
-                           <img src=<%= New DataURI(histVariants).ToString %> style="width: 50%; float: right"/>
-                           <br/>
-                           <hr/>
-                           <table class="table">
-                               <thead>
-                                   <tr>
-                                       <th>Metabolite</th>
-                                       <th>Mean</th>
-                                       <th>SD</th>
-                                       <th>RSD</th>
-                                   </tr>
-                               </thead>
-                               <tbody>
-                               %s
-                               </tbody>
-                           </table>
-                       </div>, rows.JoinBy(vbCrLf))
+        Throw New NotImplementedException
+        'Return sprintf(<div>
+        '                   <img src=<%= New DataURI(hist).ToString %> style="width: 50%;"/>
+        '                   <img src=<%= New DataURI(histVariants).ToString %> style="width: 50%; float: right"/>
+        '                   <br/>
+        '                   <hr/>
+        '                   <table class="table">
+        '                       <thead>
+        '                           <tr>
+        '                               <th>Metabolite</th>
+        '                               <th>Mean</th>
+        '                               <th>SD</th>
+        '                               <th>RSD</th>
+        '                           </tr>
+        '                       </thead>
+        '                       <tbody>
+        '                       %s
+        '                       </tbody>
+        '                   </table>
+        '               </div>, rows.JoinBy(vbCrLf))
     End Function
 End Module
 

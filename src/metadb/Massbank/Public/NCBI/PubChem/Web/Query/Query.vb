@@ -156,7 +156,7 @@ Namespace NCBI.PubChem
             Dim CID As String() = Query.QueryCID(name, cacheFolder, offlineMode:=offline, hitCache:=hitCache)
             Dim table As New Dictionary(Of String, PugViewRecord)
             Dim api As WebQuery = $"{cacheFolder}/pugViews/".GetQueryHandler(Of WebQuery)(offline)
-            Dim cache = $"{cacheFolder}/{name.NormalizePathString(False)}.Xml"
+            Dim cache = $"{cacheFolder}/{name.SanitizeFileName(False)}.Xml"
 
             If CID.IsNullOrEmpty Then
                 Return New Dictionary(Of String, PugViewRecord)

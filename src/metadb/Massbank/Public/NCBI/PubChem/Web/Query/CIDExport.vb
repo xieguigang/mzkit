@@ -93,7 +93,7 @@ Namespace NCBI.PubChem
         End Function
 
         Private Shared Function normalizeFileName(text As String) As String
-            Return text.NormalizePathString(False)
+            Return text.SanitizeFileName(False)
         End Function
     End Class
 End Namespace

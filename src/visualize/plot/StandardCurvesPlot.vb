@@ -59,15 +59,10 @@ Imports System.Runtime.CompilerServices
 Imports BioNovoGene.Analytical.MassSpectrometry.Math.LinearQuantitative
 Imports Microsoft.VisualBasic.ComponentModel.DataSourceModel
 Imports Microsoft.VisualBasic.Data.Plots
-Imports Microsoft.VisualBasic.Data.Plots.Canvas
-Imports Microsoft.VisualBasic.Data.Plots.Engine
-Imports Microsoft.VisualBasic.Data.Plots.Legacy.Plots
-Imports Microsoft.VisualBasic.Data.Plots.Statistics
 Imports Microsoft.VisualBasic.Imaging
 Imports Microsoft.VisualBasic.Imaging.Drawing2D
 Imports Microsoft.VisualBasic.Imaging.Driver
 Imports Microsoft.VisualBasic.MIME.Html.CSS
-Imports System.Linq
 
 ''' <summary>
 ''' plot regression model of the MRM/SRM standard curves result

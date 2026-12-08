@@ -80,10 +80,7 @@ Imports BioNovoGene.BioDeep.MassSpectrometry.MoleculeNetworking
 Imports Microsoft.VisualBasic.CommandLine.Reflection
 Imports Microsoft.VisualBasic.ComponentModel.DataSourceModel
 Imports Microsoft.VisualBasic.ComponentModel.Ranges.Model
-Imports Microsoft.VisualBasic.Data.Plots
 Imports Microsoft.VisualBasic.Data.Plots.Canvas
-Imports Microsoft.VisualBasic.Data.Plots.Legacy.BarPlot
-Imports Microsoft.VisualBasic.Data.Plots.Legacy.Plots
 Imports Microsoft.VisualBasic.Data.Plots.Plot3D.Legend
 Imports Microsoft.VisualBasic.Data.visualize.Network.Graph
 Imports Microsoft.VisualBasic.Imaging
@@ -195,16 +192,17 @@ Module Visual
             })
         Next
 
-        Return Scatter.Plot(lines, size:=size, padding:=padding, drawLine:=True, fill:=False,
-                            Xlabel:=If(plot_ri, "retention index", "retention time(s)"),
-                            Ylabel:="RT shift(s)",
-                            XtickFormat:="F0", YtickFormat:="G4",
-                            gridFill:=fill_color,
-                            tickFontStyle:=CSSFont.Win7Small,
-                            legendFontCSS:=CSSFont.Win10Normal,
-                            legendSplit:=legend_split,
-                            driver:=env.getDriver,
-                            dpi:=ppi)
+        'Return Scatter.Plot(lines, size:=size, padding:=padding, drawLine:=True, fill:=False,
+        '                    Xlabel:=If(plot_ri, "retention index", "retention time(s)"),
+        '                    Ylabel:="RT shift(s)",
+        '                    XtickFormat:="F0", YtickFormat:="G4",
+        '                    gridFill:=fill_color,
+        '                    tickFontStyle:=CSSFont.Win7Small,
+        '                    legendFontCSS:=CSSFont.Win10Normal,
+        '                    legendSplit:=legend_split,
+        '                    driver:=env.getDriver,
+        '                    dpi:=ppi)
+        Throw New NotImplementedException
     End Function
 
     <RGenericOverloads("plot")>
@@ -213,8 +211,8 @@ Module Visual
         Dim title As String = args.getValue("title", env, [default]:=$"{aligns.query?.id} vs {aligns.reference?.id}")
         Dim legend_layout As String = args.getValue("legend_layout", env, "none")
         Dim bar_width As Single = args.getValue("bar_width", env, 8.0)
-        Dim color1 As String = args.getValue("color1", env, Legacy.BarPlot.AlignmentPlot.DefaultColor1)
-        Dim color2 As String = args.getValue("color2", env, Legacy.BarPlot.AlignmentPlot.DefaultColor2)
+        Dim color1 As String = args.getValue("color1", env, "darkblue")
+        Dim color2 As String = args.getValue("color2", env, "brown")
         Dim label_intensity As Double = args.getValue("label_into", env, 0.2)
         Dim label_mz As String = args.getValue("label_mz", env, "F4")
         Dim grid_x As Boolean = args.getValue("grid_x", env, False)
@@ -826,13 +824,13 @@ Module Visual
                                  Optional tagXFormat$ = "F2",
                                  Optional intoCutoff# = 0.3,
                                  Optional bar_width As Single = 8,
-                                 Optional color1 As String = Legacy.BarPlot.AlignmentPlot.DefaultColor1,
-                                 Optional color2 As String = Legacy.BarPlot.AlignmentPlot.DefaultColor2,
+                                 Optional color1 As String = "darkblue",
+                                 Optional color2 As String = "brown",
                                  Optional grid_x As Boolean = False,
                                  <RRawVectorArgument(GetType(String))>
                                  Optional legend_layout As Object = "top-right|title|bottom|none",
-                                 Optional gridStrokeX As String = PlotAlignmentGroup.DefaultGridXStroke,
-                                 Optional gridStrokeY As String = PlotAlignmentGroup.DefaultGridYStroke,
+                                 Optional gridStrokeX As String = Stroke.AxisGridMinorStroke,
+                                 Optional gridStrokeY As String = Stroke.AxisGridMinorStroke,
                                  Optional highlight_msn As String = Nothing,
                                  <RRawVectorArgument(TypeCodes.double)>
                                  Optional highlight_ion As Object = Nothing,

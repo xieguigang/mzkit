@@ -135,7 +135,7 @@ Public Class mzPackWriter : Inherits BinaryStreamWriter
     End Sub
 
     Public Sub AddOtherScanner(key As String, data As ChromatogramOverlapList)
-        Dim file As String = $"{worktemp}/{key.NormalizePathString}.cdf"
+        Dim file As String = $"{worktemp}/{key.SanitizeFileName}.cdf"
 
         Using buffer As Stream = file.Open(FileMode.OpenOrCreate, doClear:=True, [readOnly]:=False)
             Call data.SavePackData(file:=buffer)

@@ -59,8 +59,6 @@ Imports BioNovoGene.Analytical.MassSpectrometry.Math
 Imports BioNovoGene.Analytical.MassSpectrometry.Math.Spectra
 Imports Microsoft.VisualBasic.ComponentModel.DataSourceModel
 Imports Microsoft.VisualBasic.ComponentModel.Ranges.Model
-Imports Microsoft.VisualBasic.Data.Plots.Canvas
-Imports Microsoft.VisualBasic.Data.Plots.Legacy.BarPlot
 Imports Microsoft.VisualBasic.Imaging.Driver
 Imports Microsoft.VisualBasic.MIME.Html.CSS
 
@@ -95,11 +93,11 @@ Public Module MassSpectra
                                Optional tagXFormat$ = "F2",
                                Optional bw As Single = 8,
                                Optional legendLayout As String = "top-right",
-                               Optional color1 As String = AlignmentPlot.DefaultColor1,
-                               Optional color2 As String = AlignmentPlot.DefaultColor2,
+                               Optional color1 As String = "darkblue",
+                               Optional color2 As String = "brown",
                                Optional DrawGridX As Boolean = False,
-                               Optional gridStrokeX As String = PlotAlignmentGroup.DefaultGridXStroke,
-                               Optional gridStrokeY As String = PlotAlignmentGroup.DefaultGridYStroke,
+                               Optional gridStrokeX As String = Stroke.AxisGridMinorStroke,
+                               Optional gridStrokeY As String = Stroke.AxisGridMinorStroke,
                                Optional driver As Drivers = Drivers.Default) As GraphicsData
 
         Dim a As New LibraryMatrix With {.ms2 = library.ms2, .name = titles.ElementAtOrDefault(0, library.name)}
@@ -170,10 +168,10 @@ Public Module MassSpectra
                                     Optional drawGridX As Boolean = False,
                                     Optional bw As Single = 8,
                                     Optional legendLayout As String = "top-right",
-                                    Optional color1 As String = DefaultColor1,
-                                    Optional color2 As String = DefaultColor2,
-                                    Optional gridStrokeX As String = PlotAlignmentGroup.DefaultGridXStroke,
-                                    Optional gridStrokeY As String = PlotAlignmentGroup.DefaultGridYStroke,
+                                    Optional color1 As String = "brown",
+                                    Optional color2 As String = "darkblue",
+                                    Optional gridStrokeX As String = Stroke.AxisGridMinorStroke,
+                                    Optional gridStrokeY As String = Stroke.AxisGridMinorStroke,
                                     Optional highlights As NamedValue(Of Double)() = Nothing,
                                     Optional highlightStyle As String = Stroke.StrongHighlightStroke,
                                     Optional driver As Drivers = Drivers.Default) As GraphicsData
@@ -192,34 +190,36 @@ Public Module MassSpectra
             mzRange.Max + (mzRange.Max * 0.125)
         }
 
-        Return AlignmentPlot.PlotAlignment(
-            qMatrix, sMatrix,
-            queryName:=query.name,
-            subjectName:=ref.name,
-            xrange:=mzRange,
-            yrange:=New Double() {0, 100},
-            size:=size, padding:=margin,
-            xlab:=xlab,
-            ylab:=ylab,
-            title:=title,
-            titleCSS:=CSSFont.Win7Large,
-            format:="F0",
-            yAxislabelPosition:=YlabelPosition.LeftCenter,
-            labelPlotStrength:=labelDisplayIntensity,
-            drawLegend:=drawLegend,
-            bg:=bg,
-            drawGrid:=drawGrid,
-            tagXFormat:=tagXFormat,
-            driver:=driver,
-            bw:=bw,
-            legendLayout:=legendLayout,
-            cla:=color1,
-            clb:=color2,
-            drawGridX:=drawGridX,
-            gridStrokeX:=gridStrokeX,
-            gridStrokeY:=gridStrokeY,
-            highlights:=highlights,
-            highlightStyle:=highlightStyle
-        )
+        Throw New NotImplementedException
+
+        'Return New AlignmentPlot().Plot(
+        '    qMatrix, sMatrix,
+        '    queryName:=query.name,
+        '    subjectName:=ref.name,
+        '    xrange:=mzRange,
+        '    yrange:=New Double() {0, 100},
+        '    size:=size, padding:=margin,
+        '    xlab:=xlab,
+        '    ylab:=ylab,
+        '    title:=title,
+        '    titleCSS:=CSSFont.Win7Large,
+        '    format:="F0",
+        '    yAxislabelPosition:=YlabelPosition.LeftCenter,
+        '    labelPlotStrength:=labelDisplayIntensity,
+        '    drawLegend:=drawLegend,
+        '    bg:=bg,
+        '    drawGrid:=drawGrid,
+        '    tagXFormat:=tagXFormat,
+        '    driver:=driver,
+        '    bw:=bw,
+        '    legendLayout:=legendLayout,
+        '    cla:=color1,
+        '    clb:=color2,
+        '    drawGridX:=drawGridX,
+        '    gridStrokeX:=gridStrokeX,
+        '    gridStrokeY:=gridStrokeY,
+        '    highlights:=highlights,
+        '    highlightStyle:=highlightStyle
+        ')
     End Function
 End Module
