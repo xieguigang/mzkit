@@ -82,6 +82,26 @@ Module ThermoRaw
         Return New MSFileReader(rawfile)
     End Function
 
+    ''' <summary>
+    ''' extract the experiment metadata from a thermo raw file, includes the original
+    ''' storage location of the raw file, the instrument information, the experiment
+    ''' parameters, the operator comments, the sample sequence and the scan parameters.
+    ''' </summary>
+    ''' <param name="raw">the raw file reader that was created by ``open.raw``.</param>
+    ''' <param name="scans">should the scan parameters of each scan be included?</param>
+    ''' <param name="scanStart">the first scan number of the scan parameters, keep this value as -1 for using the first scan of the raw file</param>
+    ''' <param name="scanEnd">the last scan number of the scan parameters, keep this value as -1 for using the last scan of the raw file</param>
+    ''' <returns>the structured metadata of the raw file, this object can be saved as json file via ``jsonlite::toJSON``</returns>
+    ''' 
+    <ExportAPI("raw_metadata")>
+    Public Function rawMetadata(raw As MSFileReader,
+                                Optional scans As Boolean = True,
+                                Optional scanStart As Integer = -1,
+                                Optional scanEnd As Integer = -1) As ThermoRawMetadata
+
+        Return RawMetadata.Extract(raw, scans, scanStart, scanEnd)
+    End Function
+
     <ExportAPI("read.rawscan")>
     Public Function readRawScan(raw As MSFileReader, scanId As Integer) As SingleScanInfo
         Return raw.GetScanInfo(scanId)

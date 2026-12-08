@@ -169,6 +169,16 @@ Public Class XcaliburRawFileIO : Implements IDisposable
     Public ReadOnly Property FileInfo As New RawFileInfo()
 
     ''' <summary>
+    ''' The underlying thermo fisher raw data reader that was created by the
+    ''' ``ThermoFisher.CommonCore.RawFileReader`` library.
+    ''' </summary>
+    Friend ReadOnly Property RawData As IRawDataPlus
+        Get
+            Return mXRawFile
+        End Get
+    End Property
+
+    ''' <summary>
     ''' Thermo reader options
     ''' </summary>
     Public ReadOnly Property Options As ThermoReaderOptions
