@@ -239,37 +239,38 @@ Public Class PlotMassWindowXIC : Inherits Plot
         theme.YaxisTickFormat = "G2"
 
         If Not xic_dat.pts.IsNullOrEmpty Then
-            Dim linePlot As New Scatter2D({xic_dat}, theme) With {
-                .xlabel = "Retention Time(s)",
-                .ylabel = "Intensity"
-            }
-            Dim scaler = linePlot.GetDataScaler(g, Scatter2D.EvaluateLayout(g, part1))
+            'Dim linePlot As New Scatter2D({xic_dat}, theme) With {
+            '    .xlabel = "Retention Time(s)",
+            '    .ylabel = "Intensity"
+            '}
+            'Dim scaler = linePlot.GetDataScaler(g, Scatter2D.EvaluateLayout(g, part1))
 
-            theme.gridFill = NameOf(Color.Transparent)
+            'theme.gridFill = NameOf(Color.Transparent)
 
-            If Not ROI Is Nothing Then
-                Dim left As Single = scaler.X(ROI.rtmin)
-                Dim right As Single = scaler.X(ROI.rtmax)
-                Dim top As Single = part1.Top
-                Dim bottom As Single = scaler.TranslateY(0)
-                Dim roi_region As New RectangleF(left, top, right - left, bottom - top)
+            'If Not ROI Is Nothing Then
+            '    Dim left As Single = scaler.X(ROI.rtmin)
+            '    Dim right As Single = scaler.X(ROI.rtmax)
+            '    Dim top As Single = part1.Top
+            '    Dim bottom As Single = scaler.TranslateY(0)
+            '    Dim roi_region As New RectangleF(left, top, right - left, bottom - top)
 
-                ' 20251022 fix the bug of multi-thread brush resource conflict
-                ' when do drawing on windows form graphic canvas
-                If ROIFillColor IsNot Nothing Then
-                    SyncLock ROIFillColor
-                        Call g.FillRectangle(ROIFillColor, roi_region)
-                    End SyncLock
-                Else
-                    Dim fill As Brush = New SolidBrush(Color.Blue.Alpha(150))
+            '    ' 20251022 fix the bug of multi-thread brush resource conflict
+            '    ' when do drawing on windows form graphic canvas
+            '    If ROIFillColor IsNot Nothing Then
+            '        SyncLock ROIFillColor
+            '            Call g.FillRectangle(ROIFillColor, roi_region)
+            '        End SyncLock
+            '    Else
+            '        Dim fill As Brush = New SolidBrush(Color.Blue.Alpha(150))
 
-                    SyncLock fill
-                        Call g.FillRectangle(fill, roi_region)
-                    End SyncLock
-                End If
-            End If
+            '        SyncLock fill
+            '            Call g.FillRectangle(fill, roi_region)
+            '        End SyncLock
+            '    End If
+            'End If
 
-            Call linePlot.Plot(g, layout:=part1)
+            'Call linePlot.Plot(g, layout:=part1)
+            Throw New NotImplementedException
         Else
             Call "No Xic data points!".Warning
         End If
@@ -280,10 +281,11 @@ Public Class PlotMassWindowXIC : Inherits Plot
         theme.YaxisTickFormat = "F4"
 
         If mass_scatter.Select(Function(s) s.pts).IteratesALL.Any Then
-            Call New Scatter2D(mass_scatter, theme) With {
-                .xlabel = "Retention Time(s)",
-                .ylabel = "M/Z"
-            }.Plot(g, layout:=part2)
+            'Call New Scatter2D(mass_scatter, theme) With {
+            '    .xlabel = "Retention Time(s)",
+            '    .ylabel = "M/Z"
+            '}.Plot(g, layout:=part2)
+            Throw New NotImplementedException
         Else
             Call "No mass trace scatter points!".Warning
         End If

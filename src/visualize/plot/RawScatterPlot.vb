@@ -144,26 +144,27 @@ Public Class RawScatterPlot : Inherits Plot
         Dim tickStyle As Font = css.GetFont(CSSFont.TryParse(theme.axisTickCSS))
         Dim legendTitleStyle As Font = css.GetFont(CSSFont.TryParse(theme.legendTitleCSS))
         Dim tickAxisStroke As Pen = css.GetPen(Stroke.TryParse(theme.axisStroke))
-        Dim scatter As New Scatter2D({serials}, theme, scatterReorder:=True, fillPie:=True) With {
-            .xlabel = "scan_time in seconds",
-            .ylabel = "M/Z Ratio"
-        }
+        'Dim scatter As New Scatter2D({serials}, theme, scatterReorder:=True, fillPie:=True) With {
+        '    .xlabel = "scan_time in seconds",
+        '    .ylabel = "M/Z Ratio"
+        '}
 
-        ' 绘制标尺
-        Dim canvas = region.PlotRegion(css)
-        Dim width = css.GetWidth(region.Padding.Right) * (4 / 5)
-        Dim legendLayout As New Rectangle(canvas.Right, canvas.Top, width, canvas.Height * (5 / 6))
+        '' 绘制标尺
+        'Dim canvas = region.PlotRegion(css)
+        'Dim width = css.GetWidth(region.Padding.Right) * (4 / 5)
+        'Dim legendLayout As New Rectangle(canvas.Right, canvas.Top, width, canvas.Height * (5 / 6))
 
-        Call scatter.Plot(g, region)
-        Call g.ColorMapLegend(
-            layout:=legendLayout,
-            designer:=brushes,
-            ticks:=ticks,
-            titleFont:=legendTitleStyle,
-            title:=legendTitle,
-            tickFont:=tickStyle,
-            tickAxisStroke:=tickAxisStroke
-        )
+        'Call scatter.Plot(g, region)
+        'Call g.ColorMapLegend(
+        '    layout:=legendLayout,
+        '    designer:=brushes,
+        '    ticks:=ticks,
+        '    titleFont:=legendTitleStyle,
+        '    title:=legendTitle,
+        '    tickFont:=tickStyle,
+        '    tickAxisStroke:=tickAxisStroke
+        ')
+        Throw New NotImplementedException
     End Sub
 
     ''' <summary>

@@ -108,20 +108,21 @@ Public Class NMRSpectrum : Inherits Plot
             .title = title,
             .width = lineStyle.Width
         }
-        Dim app As New LinePlot2D(
-            data:={line},
-            theme:=theme,
-            fill:=False,
-            fillPie:=False,
-            interplot:=Splines.None
-        ) With {
-            .legendTitle = legendTitle,
-            .main = main,
-            .xlabel = xlabel,
-            .ylabel = ylabel,
-            .zlabel = zlabel
-        }
+        'Dim app As New LinePlot2D(
+        '    data:={line},
+        '    theme:=theme,
+        '    fill:=False,
+        '    fillPie:=False,
+        '    interplot:=Splines.None
+        ') With {
+        '    .legendTitle = legendTitle,
+        '    .main = main,
+        '    .xlabel = xlabel,
+        '    .ylabel = ylabel,
+        '    .zlabel = zlabel
+        '}
 
-        Call app.Plot(g, canvas)
+        'Call app.Plot(g, canvas)
+        Throw New NotImplementedException
     End Sub
 End Class

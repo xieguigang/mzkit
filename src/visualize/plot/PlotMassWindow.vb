@@ -142,15 +142,16 @@ Public Class PlotMassWindow : Inherits Plot
                         End Function) _
                 .ToArray
         }
-        Dim plot As New LinePlot2D(data:={histogram},
-                                         theme:=theme,
-                                         fill:=False,
-                                         interplot:=Splines.B_Spline) With {
-            .xlabel = xlabel,
-            .ylabel = ylabel,
-            .main = main
-        }
+        'Dim plot As New LinePlot2D(data:={histogram},
+        '                                 theme:=theme,
+        '                                 fill:=False,
+        '                                 interplot:=Splines.B_Spline) With {
+        '    .xlabel = xlabel,
+        '    .ylabel = ylabel,
+        '    .main = main
+        '}
 
-        Call plot.Plot(g, canvas)
+        'Call plot.Plot(g, canvas)
+        Throw New NotImplementedException
     End Sub
 End Class

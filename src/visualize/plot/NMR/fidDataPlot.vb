@@ -92,14 +92,15 @@ Public Class fidDataPlot : Inherits Plot
             .title = "NMR fidData",
             .width = lineStyle.Width
         }
-        Dim app As New LinePlot2D({line}, theme, fill:=False, fillPie:=False, interplot:=Splines.None) With {
-            .main = main,
-            .ylabel = ylabel,
-            .xlabel = xlabel,
-            .legendTitle = legendTitle,
-            .zlabel = zlabel
-        }
+        'Dim app As New LinePlot2D({line}, theme, fill:=False, fillPie:=False, interplot:=Splines.None) With {
+        '    .main = main,
+        '    .ylabel = ylabel,
+        '    .xlabel = xlabel,
+        '    .legendTitle = legendTitle,
+        '    .zlabel = zlabel
+        '}
 
-        Call app.Plot(g, canvas)
+        'Call app.Plot(g, canvas)
+        Throw New NotImplementedException
     End Sub
 End Class

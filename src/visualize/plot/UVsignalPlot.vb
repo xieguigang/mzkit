@@ -143,20 +143,21 @@ Public Module UVsignalPlot
             }
         End If
 
-        Return Scatter.Plot(
-            c:=data,
-            size:=size,
-            padding:=padding,
-            Xlabel:=xlabel,
-            Ylabel:=ylabel,
-            XtickFormat:="F0",
-            YtickFormat:="G2",
-            title:=title,
-            ablines:=ablines,
-            titleFontCSS:=CSSFont.Win7LargeBold,
-            showLegend:=showLegend,
-            showGrid:=showGrid,
-            gridFill:=gridFill
-        )
+        'Return Scatter.Plot(
+        '    c:=data,
+        '    size:=size,
+        '    padding:=padding,
+        '    Xlabel:=xlabel,
+        '    Ylabel:=ylabel,
+        '    XtickFormat:="F0",
+        '    YtickFormat:="G2",
+        '    title:=title,
+        '    ablines:=ablines,
+        '    titleFontCSS:=CSSFont.Win7LargeBold,
+        '    showLegend:=showLegend,
+        '    showGrid:=showGrid,
+        '    gridFill:=gridFill
+        ')
+        Throw New NotImplementedException
     End Function
 End Module
